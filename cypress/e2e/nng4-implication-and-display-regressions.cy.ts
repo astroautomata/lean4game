@@ -697,9 +697,15 @@ describe('NNG4 implication and definition display regressions', () => {
     cy.get('[data-testid="theorem-copy-card"][data-theorem-name="MyNat.le_trans"]')
       .should('not.have.descendants', '.statement-atomic-form')
       .and('have.class', 'theorem-card-break-after-label')
-      .find('.statement-card-main > .proposition')
-      .should($proposition => {
-        expect(getComputedStyle($proposition[0]!).flexBasis, 'proposition starts after the label').to.equal('100%')
+      .find('.statement-card-main')
+      .should($main => {
+        // The name has a line of its own, and the card is as wide as the wider of its
+        // two lines, not as the two would be side by side.
+        const label = $main.children('.statement-card-label')[0]!.getBoundingClientRect()
+        const proposition = $main.children('.proposition')[0]!.getBoundingClientRect()
+        expect(proposition.top, 'proposition starts under the label').to.be.at.least(label.bottom - 1)
+        const card = $main.closest('.statement-card')[0]!.getBoundingClientRect()
+        expect(card.width, 'no wider than its lines need').to.be.lessThan(Math.max(label.width, proposition.width) + 80)
       })
 
     cy.visit(`${mountPath}#/g/local/NNG4/world/LessOrEqual/level/4/visual`)
