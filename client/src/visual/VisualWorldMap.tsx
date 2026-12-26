@@ -31,7 +31,7 @@ import { GameIdContext } from '../app'
 import { PreferencesContext } from '../components/infoview/context'
 import { useGetGameInfoQuery } from '../state/api'
 import { selectCompleted, selectEntered, selectProgress } from '../state/progress'
-import { saveGameLightModePreference, VISUAL_STYLE_SETTINGS, VisualStyleSetting } from '../state/local_storage'
+import { nextVisualStyleSetting, saveGameLightModePreference, VisualStyleSetting } from '../state/local_storage'
 import { store } from '../state/store'
 import { computeWorldLayout } from '../components/world_tree'
 import { plainLevelTitle } from '../components/annotated_level_title'
@@ -462,6 +462,7 @@ const VISUAL_STYLE_LABELS: Record<VisualStyleSetting, string> = {
   standard: 'Standard',
   black: 'Standard Black',
   'high-contrast': 'High Contrast',
+  experimental: 'Experimental',
 }
 
 function VisualMapAppBar({
@@ -1051,8 +1052,7 @@ export function VisualWorldMap({ levelMode = 'visual' }: { levelMode?: MapLevelM
       onToggleFullComplete={() => setIsVisualFullComplete(!isVisualFullComplete)}
       visualStyle={visualStyleSetting}
       onNextVisualStyle={gameInfo.data.visualNeutralPalette
-        ? () => setVisualStyleSetting(VISUAL_STYLE_SETTINGS[
-            (VISUAL_STYLE_SETTINGS.indexOf(visualStyleSetting) + 1) % VISUAL_STYLE_SETTINGS.length]!)
+        ? () => setVisualStyleSetting(nextVisualStyleSetting(visualStyleSetting))
         : undefined}
       isLightMode={isVisualLightMode}
       onToggleLightMode={gameInfo.data.visualPathMap && !gameInfo.data.visualNeutralPalette

@@ -18,6 +18,7 @@ import { loadGameVisualStyle, saveGameVisualStyle, VISUAL_STYLE_OF_SETTING, worl
 import i18n from './i18n';
 import { Popup } from './components/popup/popup';
 import { VisualRpcProvider } from './visual/VisualRpcProvider'
+import { VisualStyleHotkey } from './visual/VisualStyleHotkey'
 
 export const GameIdContext = React.createContext<string>(undefined);
 
@@ -58,14 +59,14 @@ function App({ owner, repo }: { owner?: string, repo?: string } = {}) {
 
   // A game with the neutral palette (`VisualNeutralPalette`) is drawn in the colours of
   // the world being played, page included. The "Visual Style" setting of its map's menu
-  // can make every background black, or draw the game in the classic palette's dark
-  // scheme. Whichever it is, the game has no light mode. Until the game's data is here,
+  // can make every background black, draw the game in the classic palette's dark scheme,
+  // or try out other colours. Whichever it is, the game has no light mode. Until the game's data is here,
   // the look it had last time stands in.
   const gameInfo = useGetGameInfoQuery({ game: gameId }, { skip: !gameOwner || !gameRepo })
   const visualStyle = gameInfo.data
     ? (gameInfo.data.visualNeutralPalette ? VISUAL_STYLE_OF_SETTING[visualStyleSetting] : undefined)
     : loadGameVisualStyle(gameId)
-  const neutralLook = visualStyle === 'neutral' || visualStyle === 'neutral-black'
+  const neutralLook = visualStyle !== undefined && visualStyle !== 'high-contrast'
   const worldScheme = neutralLook
     ? worldSchemeOf(gameInfo.data?.worlds?.nodes, worldId)
     : undefined
@@ -118,6 +119,7 @@ function App({ owner, repo }: { owner?: string, repo?: string } = {}) {
       data-game-id={gameId}
       data-visual-style={neutralLook ? 'neutral' : visualStyle}
       data-visual-backdrop={visualStyle === 'neutral-black' ? 'black' : undefined}
+      data-visual-palette={visualStyle === 'neutral-experimental' ? 'experimental' : undefined}
       data-world-scheme={worldScheme}
     >
       <GameIdContext.Provider value={gameId}>
@@ -145,6 +147,7 @@ function App({ owner, repo }: { owner?: string, repo?: string } = {}) {
             setIsVisualFullComplete,
             setVisualStyleSetting,
           }}>
+            {gameInfo.data?.visualNeutralPalette && <VisualStyleHotkey />}
             <VisualRpcProvider>
               <React.Suspense>
                 <Outlet />

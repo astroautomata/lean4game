@@ -25,7 +25,7 @@
       const game = /\bg\/[^/#?]+\/[^/#?]+/.exec(location.pathname + location.hash)
       const style = game && localStorage.getItem('visual_style/' + game[0])
       const light = game && !style && localStorage.getItem('visual_light_mode/' + game[0]) === 'true'
-      const background = style === 'neutral' ? '#405159' : style === 'neutral-black' ? '#000000' : light ? '#f8fafc' : ''
+      const background = style === 'neutral' ? '#405159' : style === 'neutral-experimental' ? '#172229' : style === 'neutral-black' ? '#000000' : light ? '#f8fafc' : ''
       if (background) {
         document.documentElement.style.backgroundColor = background
         document.body.style.backgroundColor = background

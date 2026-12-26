@@ -32,15 +32,17 @@ export const CLASSIC_COLOR_OF_SCHEME: Record<string, string> = {
 
 /** How a game with the neutral palette is drawn, by the "Visual Style" setting of its
  * map's menu: in it ("Standard"), in it with black for every background ("Standard
- * Black"), or in the classic palette's dark scheme ("High Contrast"). Other games have
- * no style. */
-export type GameVisualStyle = 'neutral' | 'neutral-black' | 'high-contrast'
+ * Black"), in the classic palette's dark scheme ("High Contrast"), or in the neutral
+ * palette with the colours being tried out ("Experimental"). Other games
+ * have no style. */
+export type GameVisualStyle = 'neutral' | 'neutral-black' | 'high-contrast' | 'neutral-experimental'
 
 /** The look each choice of the setting gives. */
-export const VISUAL_STYLE_OF_SETTING: Record<'standard' | 'black' | 'high-contrast', GameVisualStyle> = {
+export const VISUAL_STYLE_OF_SETTING: Record<'standard' | 'black' | 'high-contrast' | 'experimental', GameVisualStyle> = {
   standard: 'neutral',
   black: 'neutral-black',
   'high-contrast': 'high-contrast',
+  experimental: 'neutral-experimental',
 }
 
 /** The scheme a world is played in, or undefined for the greys. A bonus world and
@@ -72,7 +74,7 @@ function visualStyleKey(gameId: string) {
 export function loadGameVisualStyle(gameId: string): GameVisualStyle | undefined {
   try {
     const style = localStorage.getItem(visualStyleKey(gameId))
-    return style === 'neutral' || style === 'neutral-black' || style === 'high-contrast' ? style : undefined
+    return Object.values(VISUAL_STYLE_OF_SETTING).find(known => known === style)
   } catch {
     return undefined
   }

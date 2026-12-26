@@ -9,10 +9,16 @@ const VISUAL_OPEN_ANY_LEVEL_KEY = "visual_open_any_level";
 const VISUAL_STYLE_SETTING_KEY = "visual_style_setting";
 
 /** The "Visual Style" setting of a game with the neutral palette, in the order its
- * button steps through: the neutral look, the same on black, and the classic palette's
- * dark scheme. */
-export const VISUAL_STYLE_SETTINGS = ['standard', 'black', 'high-contrast'] as const
+ * button steps through: the neutral look, the same on black, the classic palette's
+ * dark scheme, and the neutral look with the colours being tried out. */
+export const VISUAL_STYLE_SETTINGS = ['standard', 'black', 'high-contrast', 'experimental'] as const
 export type VisualStyleSetting = typeof VISUAL_STYLE_SETTINGS[number]
+
+/** The choice after this one, back to the first after the last. */
+export function nextVisualStyleSetting(setting: VisualStyleSetting): VisualStyleSetting {
+  return VISUAL_STYLE_SETTINGS[(VISUAL_STYLE_SETTINGS.indexOf(setting) + 1) % VISUAL_STYLE_SETTINGS.length]!
+}
+
 const VISUAL_FULL_COMPLETE_KEY = "visual_full_complete";
 
 /** Load from browser storage */

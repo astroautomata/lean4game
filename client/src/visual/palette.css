@@ -439,3 +439,107 @@
   --pal-world-frost-5:             255, 181, 168;   /* #ffb5a8  Fifth: what the player assumed or derived in the level */
   --pal-world-frost-incomplete:    234, 179, 8;     /* #eab308  What is still to do: an open goal, the check mark before it is clicked, an open branch */
 }
+
+/* ══ The Visual Style "Experimental": colours being tried out ══
+   The neutral palette with another page for the map, a few colours that are the same
+   everywhere, and other `lantern`, `signal` and `aqueduct` schemes, each with a page,
+   cards, hints and quieter text of its own. The map and the worlds not listed here have
+   the cards, hints and quieter text of `lantern`; those worlds otherwise have their page
+   and colours in Standard. */
+/* The same on the map and in every world. The second selector is there to win over the
+   worlds' own `incomplete` in visual.css. */
+.app[data-visual-style='neutral'][data-visual-palette='experimental'],
+.app[data-visual-style='neutral'][data-visual-palette='experimental'][data-world-scheme] {
+  --pal-line:           214, 228, 238;   /* #d6e4ee  Hairlines and faint fills: card borders, dividers, the tabs, formula backgrounds */
+  --pal-track:          56, 74, 86;      /* #384a56  Paths and levels of the map not reached yet; the dots of a pager */
+  --pal-inactive:       88, 109, 122;    /* #586d7a  What can't be used: a locked level's number, a card that won't take the drop */
+  --pal-text:           240, 245, 249;   /* #f0f5f9  Text */
+  --pal-text-muted:     116, 137, 150;   /* #748996  Muted text: page numbers, placeholders */
+  --pal-on-solid:       12, 18, 23;      /* #0c1217  Text on a solid colour: a finished level on the map, the check mark once clicked */
+  --pal-incomplete:     245, 158, 11;    /* #f59e0b  What is still to do: an open goal, the check mark before it is clicked, an open branch */
+}
+
+.app[data-visual-style='neutral'][data-visual-palette='experimental'] {
+  /* ── Page (the map, and worlds with no scheme of their own) ── */
+  --pal-bg-start:       23, 34, 41;      /* #172229  The page behind everything, at the top left of its gradient; also the map's background */
+  --pal-bg-end:         12, 18, 23;      /* #0c1217  The page at the bottom right of its gradient */
+  --pal-surface:        18, 27, 34;      /* #121b22  Panels and bars over the page: the header, the lower menu, the proof graph */
+  --pal-surface-solid:  28, 40, 50;      /* #1c2832  Opaque panels: menus, dialogs, tooltips */
+
+  /* ── Cards, unless a world below has its own ── */
+  --pal-card:           255, 248, 240;   /* #fff8f0  The glass of cards and buttons */
+  --pal-shadow:         0, 0, 0;         /* #000000  Shadows, and the dimming behind a panel */
+  --pal-backdrop:       13, 9, 8;        /* #0d0908  The dimmed page behind a text level's dialog */
+
+  /* ── Text ── */
+  --pal-text-bright:    240, 231, 220;   /* #f0e7dc  Formulas and other text that should stand out a little less than titles */
+  --pal-text-secondary: 199, 187, 176;   /* #c7bbb0  Secondary text: labels, icons, the lines of the proof graph */
+  --pal-on-accent:      22, 18, 17;      /* #161211  Text on a button in the world's second colour */
+
+  /* ── Hints ── */
+  --pal-hint:           232, 196, 154;   /* #e8c49a  The border of a hint */
+  --pal-hint-ring:      232, 196, 154;   /* #e8c49a  The thin ring around a hint on the canvas */
+  --pal-guide-arrow:    184, 155, 122;   /* #b89b7a  The arrows that hints point with */
+
+  /* ── World colours, lantern (Rewriting World) ── */
+  --pal-world-lantern-bg:            43, 36, 33;      /* #2b2421  Its page, at the top left of the gradient */
+  --pal-world-lantern-bg-end:        22, 18, 17;      /* #161211  Its page, at the bottom right of the gradient */
+  --pal-world-lantern-surface:       29, 24, 22;      /* #1d1816  Its panels and bars: the header, the lower menu, the proof graph */
+  --pal-world-lantern-surface-solid: 46, 39, 36;      /* #2e2724  Its opaque panels: menus, dialogs, tooltips */
+  --pal-world-lantern:               255, 77, 54;     /* #ff4d36  First: what lights up when a goal, a branch or a level is finished; its paths on the map */
+  --pal-world-lantern-edge:          168, 36, 25;     /* #a82419  The outline of its finished paths and levels on the map */
+  --pal-world-lantern-2:             247, 201, 92;    /* #f7c95c  Second: what the player acts with (drop targets, the current branch, active tabs, names) */
+  --pal-world-lantern-3:             224, 109, 83;    /* #e06d53  Third: theorem cards */
+  --pal-world-lantern-4:             201, 138, 91;    /* #c98a5b  Fourth: tactic cards */
+  --pal-world-lantern-5:             223, 211, 195;   /* #dfd3c3  Fifth: what the player assumed or derived in the level */
+
+  /* ── World colours, signal (Successor World) ── */
+  --pal-world-signal-bg:            25, 36, 43;      /* #19242b  Its page, at the top left of the gradient */
+  --pal-world-signal-bg-end:        12, 17, 22;      /* #0c1116  Its page, at the bottom right of the gradient */
+  --pal-world-signal-surface:       17, 24, 31;      /* #11181f  Its panels and bars: the header, the lower menu, the proof graph */
+  --pal-world-signal-surface-solid: 27, 37, 46;      /* #1b252e  Its opaque panels: menus, dialogs, tooltips */
+  --pal-world-signal:               150, 112, 255;   /* #9670ff  First: what lights up when a goal, a branch or a level is finished; its paths on the map */
+  --pal-world-signal-edge:          91, 55, 194;     /* #5b37c2  The outline of its finished paths and levels on the map */
+  --pal-world-signal-2:             94, 234, 212;    /* #5eead4  Second: what the player acts with (drop targets, the current branch, active tabs, names) */
+  --pal-world-signal-3:             180, 155, 255;   /* #b49bff  Third: theorem cards */
+  --pal-world-signal-4:             72, 181, 168;    /* #48b5a8  Fourth: tactic cards */
+  --pal-world-signal-5:             226, 220, 255;   /* #e2dcff  Fifth: what the player assumed or derived in the level */
+
+  /* ── World colours, aqueduct (Proposition World) ── */
+  --pal-world-aqueduct-bg:            31, 46, 56;      /* #1f2e38  Its page, at the top left of the gradient */
+  --pal-world-aqueduct-bg-end:        15, 23, 29;      /* #0f171d  Its page, at the bottom right of the gradient */
+  --pal-world-aqueduct-surface:       21, 32, 40;      /* #152028  Its panels and bars: the header, the lower menu, the proof graph */
+  --pal-world-aqueduct-surface-solid: 32, 47, 58;      /* #202f3a  Its opaque panels: menus, dialogs, tooltips */
+  --pal-world-aqueduct:               240, 66, 124;    /* #f0427c  First: what lights up when a goal, a branch or a level is finished; its paths on the map */
+  --pal-world-aqueduct-edge:          158, 31, 76;     /* #9e1f4c  The outline of its finished paths and levels on the map */
+  --pal-world-aqueduct-2:             120, 194, 224;   /* #78c2e0  Second: what the player acts with (drop targets, the current branch, active tabs, names) */
+  --pal-world-aqueduct-3:             217, 107, 142;   /* #d96b8e  Third: theorem cards */
+  --pal-world-aqueduct-4:             196, 139, 108;   /* #c48b6c  Fourth: tactic cards */
+  --pal-world-aqueduct-5:             184, 212, 227;   /* #b8d4e3  Fifth: what the player assumed or derived in the level */
+}
+
+/* Successor World's own cards, quieter text and hints. */
+.app[data-visual-style='neutral'][data-visual-palette='experimental'][data-world-scheme='signal'] {
+  --pal-card:           242, 240, 255;   /* #f2f0ff  The glass of cards and buttons */
+  --pal-shadow:         0, 0, 0;         /* #000000  Shadows, and the dimming behind a panel */
+  --pal-backdrop:       7, 10, 13;       /* #070a0d  The dimmed page behind a text level's dialog */
+  --pal-text-bright:    230, 226, 255;   /* #e6e2ff  Formulas and other text that should stand out a little less than titles */
+  --pal-text-secondary: 170, 184, 194;   /* #aab8c2  Secondary text: labels, icons, the lines of the proof graph */
+  --pal-on-accent:      12, 17, 22;      /* #0c1116  Text on a button in the world's second colour */
+  --pal-hint:           185, 166, 255;   /* #b9a6ff  The border of a hint */
+  --pal-hint-ring:      185, 166, 255;   /* #b9a6ff  The thin ring around a hint on the canvas */
+  --pal-guide-arrow:    138, 122, 204;   /* #8a7acc  The arrows that hints point with */
+}
+
+/* Proposition World's own cards, quieter text and hints. */
+.app[data-visual-style='neutral'][data-visual-palette='experimental'][data-world-scheme='aqueduct'] {
+  --pal-card:           240, 247, 250;   /* #f0f7fa  The glass of cards and buttons */
+  --pal-shadow:         0, 0, 0;         /* #000000  Shadows, and the dimming behind a panel */
+  --pal-backdrop:       8, 13, 17;       /* #080d11  The dimmed page behind a text level's dialog */
+  --pal-text-bright:    220, 235, 242;   /* #dcebf2  Formulas and other text that should stand out a little less than titles */
+  --pal-text-secondary: 168, 191, 204;   /* #a8bfcc  Secondary text: labels, icons, the lines of the proof graph */
+  --pal-on-accent:      15, 23, 29;      /* #0f171d  Text on a button in the world's second colour */
+  --pal-hint:           158, 208, 230;   /* #9ed0e6  The border of a hint */
+  --pal-hint-ring:      158, 208, 230;   /* #9ed0e6  The thin ring around a hint on the canvas */
+  --pal-guide-arrow:    111, 163, 189;   /* #6fa3bd  The arrows that hints point with */
+}
